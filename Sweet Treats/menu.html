@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sweet Treats Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  background: #FFF6E9;
+  color: #5A3E36;
+}
+
+/* ===== NAVBAR (same as homepage) ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 30px;
+  background: #AEE6FF;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  position: relative;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.logo img {
+  width: 80px;
+}
+
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #5A3E36;
+  font-weight: bold;
+  font-family: 'Fredoka', sans-serif;
+
+  background: #FFF6E9;
+  padding: 8px 15px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  transform: translateY(-3px) scale(1.1);
+}
+
+/* FUN BACKGROUND DOTS */
+.navbar::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  background-image: radial-gradient(#FFC6E0 2px, transparent 2px),
+                    radial-gradient(#FFE066 2px, transparent 2px);
+
+  background-size: 40px 40px;
+  opacity: 0.3;
+
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* ===== TITLE ===== */
+h1 {
+  text-align: center;
+  font-family: 'Fredoka', sans-serif;
+  margin: 40px 0 10px;
+  font-size: 2.5rem;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ===== MENU IMAGES ===== */
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 20px 40px;
+}
+
+.menu-card {
+  background: white;
+  padding: 15px;
+  border-radius: 25px;
+  box-shadow: 0 8px 0 #FFD1A4;
+  transition: 0.3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+}
+
+.menu-card img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+  display: block;
+  width: fit-content;
+  margin: 40px auto;
+  padding: 12px 25px;
+  background: #FFC6E0;
+  border-radius: 30px;
+  text-decoration: none;
+  color: #5A3E36;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  transform: scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">
+     <img src="sweettreatslogo.png" alt="Logo">
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="#">Order</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<!-- TITLE -->
+<h1>Our Sweet Menu 🍓</h1>
+<p class="subtitle">Pick your favourite treats & toppings!</p>
+
+<!-- MENU IMAGES -->
+<div class="menu-container">
+
+  <div class="menu-card">
+    <img src="milkshakemenu.png" alt="Milkshakes Menu">
+  </div>
+
+  <div class="menu-card">
+    <img src="wafflemenu.png" alt="Waffles Menu">
+  </div>
+
+</div>
+
+<!-- BACK BUTTON -->
+<a href="index.html" class="back-btn">← Back Home</a>
+
+</body>
+</html>

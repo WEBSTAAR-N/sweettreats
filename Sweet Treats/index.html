@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sweet Treats</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@300;400&display=swap" rel="stylesheet">
+<link rel="icon" href="sweettreatslogo.png" type="image/png">
+<style>
+
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  background: #FFF6E9;
+  color: #5A3E36;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: #AEE6FF;
+  padding: 15px;
+  text-align: center;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.5rem;
+}
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 30px;
+  background: #AEE6FF;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  /* soft shadow */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* LOGO */
+.logo img {
+  width: 80px;
+}
+
+/* NAV LINKS */
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #5A3E36;
+  font-weight: bold;
+  font-family: 'Fredoka', sans-serif;
+
+  position: relative;
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT (POP) */
+nav a:hover {
+  transform: translateY(-3px) scale(1.1);
+}
+
+/* FUN UNDERLINE EFFECT */
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 4px;
+  background: #FFC6E0;
+  left: 0;
+  bottom: -5px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.navbar::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  background-image: radial-gradient(#FFC6E0 2px, transparent 2px),
+                    radial-gradient(#FFE066 2px, transparent 2px);
+
+  background-size: 40px 40px;
+  opacity: 0.3;
+
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 5px;
+  }
+}
+
+nav a {
+  background: #FFF6E9;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.5rem;
+}
+
+.hero p {
+  margin: 15px 0;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  background: #FFC6E0;
+  padding: 12px 25px;
+  border-radius: 30px;
+  display: inline-block;
+  text-decoration: none;
+  color: #5A3E36;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+/* ===== MENU ===== */
+.menu {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.menu h2 {
+  font-family: 'Fredoka', sans-serif;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 0 #FFD1A4;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== ICONS ===== */
+.icon {
+  width: 70px;
+  margin-bottom: 10px;
+
+  /* FLOATING ANIMATION */
+  animation: float 3s ease-in-out infinite;
+}
+
+/* FLOAT KEYFRAMES */
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+/* BOUNCE ON HOVER */
+.icon:hover {
+  animation: bounce 0.6s;
+}
+
+@keyframes bounce {
+  0%   { transform: translateY(0); }
+  30%  { transform: translateY(-12px); }
+  50%  { transform: translateY(0); }
+  70%  { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* ===== FUN SECTION ===== */
+.fun {
+  background: #AEE6FF;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.fun button {
+  background: #FFE066;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  margin: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.fun button:hover {
+  transform: scale(1.1) rotate(-2deg);
+}
+
+/* ===== ORDER SECTION ===== */
+.order {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.order h2 {
+  font-family: 'Fredoka', sans-serif;
+  margin-bottom: 30px;
+}
+
+.order-form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* INPUTS */
+.order-form input,
+.order-form select,
+.order-form textarea {
+  padding: 12px;
+  border-radius: 15px;
+  border: 2px solid #AEE6FF;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+}
+
+/* BUTTON */
+.order-form button {
+  background: #FFC6E0;
+  border: none;
+  padding: 14px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.order-form button:hover {
+  transform: scale(1.1);
+  background: #ffb3d6;
+}
+
+/* BACKGROUND ICON WRAPPER */
+.background-icons {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* GENERAL ICON STYLE */
+.bg-icon {
+  position: absolute;
+  width: 80px;
+  opacity: 0.08; /* watermark effect */
+}
+
+/* INDIVIDUAL POSITIONS */
+.i1 {
+  top: 10%;
+  left: 15%;
+  transform: rotate(-15deg);
+}
+
+.i2 {
+  top: 40%;
+  left: 70%;
+  transform: rotate(10deg);
+}
+
+.i3 {
+  top: 75%;
+  left: 25%;
+  transform: rotate(-10deg);
+}
+
+.i4 {
+  top: 60%;
+  left: 50%;
+  transform: rotate(15deg);
+}
+
+.bg-icon {
+  animation: floatBg 6s ease-in-out infinite;
+}
+
+@keyframes floatBg {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+}
+</style>
+</head>
+
+<body>
+<div class="background-icons">
+  <img src="waffle.png" class="bg-icon i1">
+  <img src="milkshake.png" class="bg-icon i2">
+  <img src="milkshake.png" class="bg-icon i3">
+  <img src="waffle.png" class="bg-icon i4">
+</div>
+
+<header class="navbar">
+  <div class="logo">
+     <img src="sweettreatslogo.png" class="icon" alt="Logo">
+  </div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="#">Order</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+ 
+<section class="hero">
+  <h1>Sweet Treats That Make You Smile!</h1>
+  <p>Milkshakes, waffles & happiness in every bite</p>
+  <a href="menu.html" class="btn">View Menu</a>
+</section>
+
+<section class="menu">
+  <h2>Our Menu</h2>
+
+  <div class="menu-grid">
+
+    <div class="card">
+      <!-- REPLACE WITH YOUR ICON -->
+      <img src="milkshake.png" class="icon" alt="Milkshake Icon">
+      <h3>Milkshakes</h3>
+      <p>Rich, creamy and delicious!</p>
+    </div>
+
+    <div class="card">
+      <!-- REPLACE WITH YOUR ICON -->
+      <img src="waffle.png" class="icon" alt="Waffle Icon">
+      <h3>Waffles</h3>
+      <p>Loaded with toppings & love</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="fun">
+  <h2>Build Your Own Treat!</h2>
+  <button>Pick a Base</button>
+  <button>Add Toppings</button>
+  <button>Enjoy!</button>
+</section>
+<section class="order">
+  <h2>Place Your Order 🍓</h2>
+
+  <form class="order-form">
+
+    <input type="text" placeholder="Your Name" required>
+
+    <input type="tel" placeholder="Phone Number" required>
+
+    <select required>
+      <option value="">Select Your Treat</option>
+      <option>Milkshake</option>
+      <option>Waffle</option>
+    </select>
+
+    <select required>
+      <option value="">Choose Flavour</option>
+      <option>Chocolate</option>
+      <option>Strawberry</option>
+      <option>Vanilla</option>
+    </select>
+
+    <textarea placeholder="Extra Toppings or Notes 🍫🍌" rows="4"></textarea>
+
+    <button type="submit">Submit Order 🎉</button>
+
+  </form>
+</section>
+<footer>
+    <p>
+  Made with 🍭 by The Gifted Press |
+  <a href="credits.html">Credits</a>
+</p>
+
+</footer>
+
+</body>
+</html>
